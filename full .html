@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Note Music Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .config-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .config-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .config-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .config-input input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .config-input button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .config-input button:hover {
+            background: #5568d3;
+        }
+
+        .config-status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .config-status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .config-status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .card-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-actions button {
+            padding: 8px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .card-actions button:hover {
+            background: #5568d3;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .login-container h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-nav {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎵 Golden Note Music Academy</h1>
+            <p>Excellence in Music Education</p>
+        </div>
+
+        <!-- Configuration Section -->
+        <div class="config-section">
+            <h3>⚙️ API Configuration</h3>
+            <div class="config-input">
+                <input type="text" id="apiUrl" placeholder="Enter your Google Apps Script Web App URL">
+                <button onclick="saveApiUrl()">Save URL</button>
+                <button onclick="testConnection()">Test Connection</button>
+            </div>
+            <div id="configStatus" class="config-status" style="display: none;"></div>
+            <p style="margin-top: 10px; font-size: 14px; color: #666;">
+                <strong>Setup Instructions:</strong> Deploy your Apps Script as a Web App and paste the URL above.
+            </p>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" style="display: none;">
+            <!-- Navigation -->
+            <div class="main-nav">
+                <button class="nav-btn active" onclick="showSection('home')">Home</button>
+                <button class="nav-btn" onclick="showSection('students')">Students</button>
+                <button class="nav-btn" onclick="showSection('instructors')">Instructors</button>
+                <button class="nav-btn" onclick="showSection('reports')">Reports</button>
+                <button class="nav-btn" onclick="showSection('sms')">SMS</button>
+                <button class="nav-btn" onclick="showSection('login')">Login</button>
+            </div>
+
+            <!-- Home Section -->
+            <div id="home" class="content-section active">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3 id="totalStudents">0</h3>
+                        <p>Total Students</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalInstructors">0</h3>
+                        <p>Total Instructors</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalReports">0</h3>
+                        <p>Total Reports</p>
+                    </div>
+                </div>
+                <button class="btn" onclick="loadDashboard()">Refresh Dashboard</button>
+            </div>
+
+            <!-- Students Section -->
+            <div id="students" class="content-section">
+                <h2>Student Management</h2>
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('studentRegister')">Register New Student</button>
+                    <button class="tab" onclick="showTab('studentList')">View All Students</button>
+                </div>
+
+                <!-- Register Student -->
+                <div id="studentRegister" class="tab-content">
+                    <div class="message" id="studentMessage"></div>
+                    <form onsubmit="registerStudent(event)">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="studentFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="studentLastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="studentPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Instrument</label>
+                            <select id="studentInstrument" required>
+                                <option value="">Select Instrument</option>
+                                <option value="piano">Piano</option>
+                                <option value="guitar">Guitar</option>
+                                <option value="violin">Violin</option>
+                                <option value="drums">Drums</option>
+                                <option value="voice">Voice</option>
+                                <option value="saxophone">Saxophone</option>
+                                <option value="flute">Flute</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Register Student</button>
+                    </form>
+                </div>
+
+                <!-- Student List -->
+                <div id="studentList" class="tab-content" style="display: none;">
+                    <button class="btn" onclick="loadAllStudents()">Load Students</button>
+                    <div id="studentListContent" class="card-grid"></div>
+                </div>
+            </div>
+
+            <!-- Instructors Section -->
+            <div id="instructors" class="content-section">
+                <h2>Instructor Management</h2>
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('instructorRegister')">Register New Instructor</button>
+                    <button class="tab" onclick="showTab('instructorList')">View All Instructors</button>
+                </div>
+
+                <!-- Register Instructor -->
+                <div id="instructorRegister" class="tab-content">
+                    <div class="message" id="instructorMessage"></div>
+                    <form onsubmit="registerInstructor(event)">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="instructorFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="instructorLastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="instructorPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Instrument</label>
+                            <select id="instructorInstrument" required>
+                                <option value="">Select Instrument</option>
+                                <option value="piano">Piano</option>
+                                <option value="guitar">Guitar</option>
+                                <option value="violin">Violin</option>
+                                <option value="drums">Drums</option>
+                                <option value="voice">Voice</option>
+                                <option value="saxophone">Saxophone</option>
+                                <option value="flute">Flute</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Register Instructor</button>
+                    </form>
+                </div>
+
+                <!-- Instructor List -->
+                <div id="instructorList" class="tab-content" style="display: none;">
+                    <button class="btn" onclick="loadAllInstructors()">Load Instructors</button>
+                    <div id="instructorListContent" class="card-grid"></div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="content-section">
+                <h2>Progress Reports</h2>
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('reportSubmit')">Submit Report</button>
+                    <button class="tab" onclick="showTab('reportList')">View All Reports</button>
+                </div>
+
+                <!-- Submit Report -->
+                <div id="reportSubmit" class="tab-content">
+                    <div class="message" id="reportMessage"></div>
+                    <form onsubmit="submitReport(event)">
+                        <div class="form-group">
+                            <label>Instructor ID</label>
+                            <input type="text" id="reportInstructorId" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" id="reportStudentId" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Recommendation</label>
+                            <select id="reportRecommendation" required>
+                                <option value="">Select Recommendation</option>
+                                <option value="Excellent Progress">Excellent Progress</option>
+                                <option value="Good Progress">Good Progress</option>
+                                <option value="Satisfactory">Satisfactory</option>
+                                <option value="Needs Improvement">Needs Improvement</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes</label>
+                            <textarea id="reportNotes" placeholder="Enter detailed notes about student's progress..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Report</button>
+                    </form>
+                </div>
+
+                <!-- Report List -->
+                <div id="reportList" class="tab-content" style="display: none;">
+                    <button class="btn" onclick="loadAllReports()">Load Reports</button>
+                    <div id="reportListContent" class="table-container"></div>
+                </div>
+            </div>
+
+            <!-- SMS Section -->
+            <div id="sms" class="content-section">
+                <h2>SMS Communication</h2>
+                <div class="message" id="smsMessage"></div>
+                <form onsubmit="sendBulkSMS(event)">
+                    <div class="form-group">
+                        <label>Recipients</label>
+                        <select id="smsRecipient" required>
+                            <option value="">Select Recipients</option>
+                            <option value="students">All Students</option>
+                            <option value="instructors">All Instructors</option>
+                            <option value="all">Everyone</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message Type</label>
+                        <select id="smsType" required>
+                            <option value="">Select Type</option>
+                            <option value="announcement">Announcement</option>
+                            <option value="reminder">Reminder</option>
+                            <option value="event">Event Notification</option>
+                            <option value="general">General Message</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message Content</label>
+                        <textarea id="smsContent" required placeholder="Enter your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send SMS</button>
+                </form>
+            </div>
+
+            <!-- Login Section -->
+            <div id="login" class="content-section">
+                <div class="login-container">
+                    <h2>Login Portal</h2>
+                    
+                    <div class="tabs">
+                        <button class="tab active" onclick="showLoginTab('studentLogin')">Student</button>
+                        <button class="tab" onclick="showLoginTab('instructorLogin')">Instructor</button>
+                    </div>
+
+                    <!-- Student Login -->
+                    <div id="studentLogin" class="tab-content">
+                        <div class="message" id="studentLoginMessage"></div>
+                        <form onsubmit="loginStudent(event)">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="studentLoginName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number (Password)</label>
+                                <input type="text" id="studentLoginPassword" required>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Login as Student</button>
+                        </form>
+                    </div>
+
+                    <!-- Instructor Login -->
+                    <div id="instructorLogin" class="tab-content" style="display: none;">
+                        <div class="message" id="instructorLoginMessage"></div>
+                        <form onsubmit="loginInstructor(event)">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="instructorLoginName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number (Password)</label>
+                                <input type="text" id="instructorLoginPassword" required>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Login as Instructor</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let API_URL = '';
+
+        // Initialize
+        window.onload = function() {
+            const savedUrl = localStorage.getItem('apiUrl');
+            if (savedUrl) {
+                document.getElementById('apiUrl').value = savedUrl;
+                API_URL = savedUrl;
+                document.getElementById('mainContent').style.display = 'block';
+                loadDashboard();
+            }
+        };
+
+        // Configuration functions
+        function saveApiUrl() {
+            const url = document.getElementById('apiUrl').value.trim();
+            if (!url) {
+                showConfigStatus('Please enter a valid URL', 'error');
+                return;
+            }
+            API_URL = url;
+            localStorage.setItem('apiUrl', url);
+            showConfigStatus('API URL saved successfully!', 'success');
+            document.getElementById('mainContent').style.display = 'block';
+            loadDashboard();
+        }
+
+        async function testConnection() {
+            const url = document.getElementById('apiUrl').value.trim();
+            if (!url) {
+                showConfigStatus('Please enter a URL first', 'error');
+                return;
+            }
+            
+            showConfigStatus('Testing connection...', 'success');
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                if (data.success) {
+                    showConfigStatus('✓ Connection successful! API is working.', 'success');
+                } else {
+                    showConfigStatus('Connection failed. Please check your URL.', 'error');
+                }
+            } catch (error) {
+                showConfigStatus('Error: ' + error.message, 'error');
+            }
+        }
+
+        function showConfigStatus(message, type) {
+            const status = document.getElementById('configStatus');
+            status.textContent = message;
+            status.className = 'config-status ' + type;
+            status.style.display = 'block';
+        }
+
+        // Navigation functions
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showTab(tabId) {
+            const parent = event.target.closest('.content-section');
+            parent.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            parent.querySelectorAll('.tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).style.display = 'block';
+        }
+
+        function showLoginTab(tabId) {
+            document.querySelectorAll('#login .tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('#login .tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).style.display = 'block';
+        }
+
+        // API call helper
+        async function apiCall(action, data = {}) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action, ...data })
+                });
+                return await response.json();
+            } catch (error) {
+                return { success: false, message: 'Network error: ' + error.message };
+            }
+        }
+
+        // Message display helper
+        function showMessage(elementId, message, isSuccess) {
+            const msgEl = document.getElementById(elementId);
+            msgEl.textContent = message;
+            msgEl.className = 'message ' + (isSuccess ? 'success' : 'error') + ' show';
+            setTimeout(() => msgEl.classList.remove('show'), 5000);
+        }
+
+        // Dashboard functions
+        async function loadDashboard() {
+            const students = await apiCall('getAllStudents');
+            const instructors = await apiCall('getAllInstructors');
+            const reports = await apiCall('getReports');
+            
+            document.getElementById('totalStudents').textContent = 
+                students.success ? students.data.length : '0';
+            document.getElementById('totalInstructors').textContent = 
+                instructors.success ? instructors.data.length : '0';
+            document.getElementById('totalReports').textContent = 
+                reports.success ? reports.data.length : '0';
+        }
+
+        // Student functions
+        async function registerStudent(e) {
+            e.preventDefault();
+            
+            const data = {
+                firstName: document.getElementById('studentFirstName').value,
+                lastName: document.getElementById('studentLastName').value,
+                phone: document.getElementById('studentPhone').value,
+                instrument: document.getElementById('studentInstrument').value
+            };
+            
+            const result = await apiCall('registerStudent', data);
+            showMessage('studentMessage', result.message, result.success);
+            
+            if (result.success) {
+                e.target.reset();
+                loadDashboard();
+            }
+        }
+
+        async function loadAllStudents() {
+            const container = document.getElementById('studentListContent');
+            container.innerHTML = '<div class="loading">Loading students...</div>';
+            
+            const result = await apiCall('getAllStudents');
+            
+            if (result.success && result.data.length > 0) {
+                container.innerHTML = result.data.map(student => `
+                    <div class="card">
+                        <h3>${student.firstName} ${student.lastName}</h3>
+                        <p><strong>ID:</strong> ${student.id}</p>
+                        <p><strong>Phone:</strong> ${student.phone}</p>
+                        <p><strong>Instrument:</strong> ${student.instrument}</p>
+                        <p><strong>Instructor ID:</strong> ${student.instructorId || 'Not assigned'}</p>
+                        <p><strong>Registered:</strong> ${new Date(student.registrationDate).toLocaleDateString()}</p>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p>No students found.</p>';
+            }
+        }
+
+        // Instructor functions
+        async function registerInstructor(e) {
+            e.preventDefault();
+            
+            const data = {
+                firstName: document.getElementById('instructorFirstName').value,
+                lastName: document.getElementById('instructorLastName').value,
+                phone: document.getElementById('instructorPhone').value,
+                instrument: document.getElementById('instructorInstrument').value
+            };
+            
+            const result = await apiCall('registerInstructor', data);
+            showMessage('instructorMessage', result.message, result.success);
+            
+            if (result.success) {
+                e.target.reset();
+                loadDashboard();
+            }
+        }
+
+        async function loadAllInstructors() {
+            const container = document.getElementById('instructorListContent');
+            container.innerHTML = '<div class="loading">Loading instructors...</div>';
+            
+            const result = await apiCall('getAllInstructors');
+            
+            if (result.success && result.data.length > 0) {
+                container.innerHTML = result.data.map(instructor => `
+                    <div class="card">
+                        <h3>${instructor.firstName} ${instructor.lastName}</h3>
+                        <p><strong>ID:</strong> ${instructor.id}</p>
+                        <p><strong>Phone:</strong> ${instructor.phone}</p>
+                        <p><strong>Instrument:</strong> ${instructor.instrument}</p>
+                        <p><strong>Registered:</strong> ${new Date(instructor.registrationDate).toLocaleDateString()}</p>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p>No instructors found.</p>';
+            }
+        }
+
+        // Report functions
+        async function submitReport(e) {
+            e.preventDefault();
+            
+            const data = {
+                instructorId: document.getElementById('reportInstructorId').value,
+                studentId: document.getElementById('reportStudentId').value,
+                recommendation: document.getElementById('reportRecommendation').value,
+                notes: document.getElementById('reportNotes').value
+            };
+            
+            const result = await apiCall('submitReport', data);
+            showMessage('reportMessage', result.message, result.success);
+            
+            if (result.success) {
+                e.target.reset();
+                loadDashboard();
+            }
+        }
+
+        async function loadAllReports() {
+            const container = document.getElementById('reportListContent');
+            container.innerHTML = '<div class="loading">Loading reports...</div>';
+            
+            const result = await apiCall('getReports');
+            
+            if (result.success && result.data.length > 0) {
+                container.innerHTML = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Student ID</th>
+                                <th>Instructor ID</th>
+                                <th>Recommendation</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${result.data.map(report => `
+                                <tr>
+                                    <td>${new Date(report.date).toLocaleDateString()}</td>
+                                    <td>${report.studentId.substring(0, 8)}...</td>
+                                    <td>${report.instructorId.substring(0, 8)}...</td>
+                                    <td><strong>${report.recommendation}</strong></td>
+                                    <td>${report.notes || 'No notes'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else {
+                container.innerHTML = '<p>No reports found.</p>';
+            }
+        }
+
+        // SMS functions
+        async function sendBulkSMS(e) {
+            e.preventDefault();
+            
+            const data = {
+                recipient: document.getElementById('smsRecipient').value,
+                type: document.getElementById('smsType').value,
+                content: document.getElementById('smsContent').value
+            };
+            
+            const result = await apiCall('sendBulkSMS', data);
+            showMessage('smsMessage', result.message, result.success);
+            
+            if (result.success) {
+                e.target.reset();
+            }
+        }
+
+        // Login functions
+        async function loginStudent(e) {
+            e.preventDefault();
+            
+            const data = {
+                name: document.getElementById('studentLoginName').value,
+                password: document.getElementById('studentLoginPassword').value
+            };
+            
+            const result = await apiCall('studentLogin', data);
+            
+            if (result.success) {
+                showMessage('studentLoginMessage', result.message, true);
+                
+                // Display student dashboard
+                setTimeout(() => {
+                    displayStudentDashboard(result.data);
+                }, 1000);
+            } else {
+                showMessage('studentLoginMessage', result.message, false);
+            }
+        }
+
+        async function loginInstructor(e) {
+            e.preventDefault();
+            
+            const data = {
+                name: document.getElementById('instructorLoginName').value,
+                password: document.getElementById('instructorLoginPassword').value
+            };
+            
+            const result = await apiCall('instructorLogin', data);
+            
+            if (result.success) {
+                showMessage('instructorLoginMessage', result.message, true);
+                
+                // Display instructor dashboard
+                setTimeout(() => {
+                    displayInstructorDashboard(result.data);
+                }, 1000);
+            } else {
+                showMessage('instructorLoginMessage', result.message, false);
+            }
+        }
+
+        function displayStudentDashboard(data) {
+            const loginSection = document.getElementById('login');
+            loginSection.innerHTML = `
+                <h2>Welcome, ${data.firstName} ${data.lastName}!</h2>
+                <div class="card" style="max-width: 600px; margin: 20px auto;">
+                    <h3>Your Information</h3>
+                    <p><strong>Instrument:</strong> ${data.instrument}</p>
+                    <p><strong>Phone:</strong> ${data.phone}</p>
+                    <p><strong>Instructor ID:</strong> ${data.instructorId || 'Not assigned yet'}</p>
+                </div>
+                
+                <div style="max-width: 800px; margin: 20px auto;">
+                    <h3>Your Progress Reports</h3>
+                    ${data.reports && data.reports.length > 0 ? `
+                        <div class="card-grid">
+                            ${data.reports.map(report => `
+                                <div class="card">
+                                    <h3>${report.recommendation}</h3>
+                                    <p><strong>Date:</strong> ${new Date(report.date).toLocaleDateString()}</p>
+                                    <p><strong>Notes:</strong> ${report.notes || 'No additional notes'}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '<p>No reports available yet.</p>'}
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="location.reload()">Logout</button>
+                </div>
+            `;
+        }
+
+        function displayInstructorDashboard(data) {
+            const loginSection = document.getElementById('login');
+            loginSection.innerHTML = `
+                <h2>Welcome, Instructor ${data.firstName} ${data.lastName}!</h2>
+                <div class="card" style="max-width: 600px; margin: 20px auto;">
+                    <h3>Your Information</h3>
+                    <p><strong>Instrument:</strong> ${data.instrument}</p>
+                    <p><strong>Phone:</strong> ${data.phone}</p>
+                    <p><strong>Total Students:</strong> ${data.students ? data.students.length : 0}</p>
+                </div>
+                
+                <div style="max-width: 800px; margin: 20px auto;">
+                    <h3>Your Students</h3>
+                    ${data.students && data.students.length > 0 ? `
+                        <div class="card-grid">
+                            ${data.students.map(student => `
+                                <div class="card">
+                                    <h3>${student.firstName} ${student.lastName}</h3>
+                                    <p><strong>ID:</strong> ${student.id}</p>
+                                    <p><strong>Instrument:</strong> ${student.instrument}</p>
+                                    <div class="card-actions">
+                                        <button onclick="quickReport('${data.id}', '${student.id}')">
+                                            Submit Report
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '<p>No students assigned yet.</p>'}
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="location.reload()">Logout</button>
+                </div>
+            `;
+        }
+
+        function quickReport(instructorId, studentId) {
+            showSection('reports');
+            document.getElementById('reportInstructorId').value = instructorId;
+            document.getElementById('reportStudentId').value = studentId;
+            
+            // Activate the submit report tab
+            const reportSection = document.getElementById('reports');
+            reportSection.querySelectorAll('.tab')[0].click();
+        }
+    </script>
+</body>
+</html>
